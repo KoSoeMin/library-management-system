@@ -96,7 +96,7 @@ export default function BookForm() {
 
     setIsSaving(true);
     try {
-      const savedCoverUrl = file ? await uploadBookCover(file, user.uid) : coverUrl;
+      const savedCoverUrl = file ? await uploadBookCover(file, user) : coverUrl;
       const data = {
         title,
         description,

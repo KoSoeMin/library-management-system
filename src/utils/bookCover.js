@@ -6,12 +6,16 @@ export function getBookCoverUrl(coverUrl) {
   return `${uploadServerUrl}/${coverUrl.replace(/^\/+/, '')}`;
 }
 
-export async function uploadBookCover(file, uid) {
+export async function uploadBookCover(file, user) {
   const formData = new FormData();
   formData.append('file', file);
+  const idToken = await user.getIdToken();
 
-  const response = await fetch(`${uploadServerUrl}/upload?uid=${encodeURIComponent(uid)}`, {
+  const response = await fetch(`${uploadServerUrl}/upload`, {
     method: 'POST',
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
     body: formData,
   });
   const result = await response.json();
