@@ -17,6 +17,6 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Firebase and upload server configuration
 
-Copy `.env.example` to `.env.local` and set `VITE_FIREBASE_API_KEY` before running the frontend. The Firebase web API key is public in a browser app; do not treat it as a secret. In Google Cloud Console, restrict it to the APIs this app uses and to the app's HTTP referrers. Rotate the key if its current restrictions are inadequate, and enable Firebase App Check for the Firebase services used by the app.
+Copy `.env.example` to `.env` and set the Firebase configuration variables before running the frontend. The Firebase web API key is public in a browser app; do not treat it as a secret. In Google Cloud Console, restrict it to the APIs this app uses and to the app's HTTP referrers. Rotate the key if its current restrictions are inadequate, and enable Firebase App Check for the Firebase services used by the app.
 
 The upload server verifies Firebase ID tokens with the Firebase Admin SDK. Configure Application Default Credentials (for local development, set `GOOGLE_APPLICATION_CREDENTIALS` to a service-account JSON file kept outside this repository) and set `UPLOAD_ALLOWED_ORIGINS` to a comma-separated list of the frontend origins. The server defaults to `http://localhost:5173` for local development. Set `FIREBASE_PROJECT_ID` if the server should target a project other than `library-app-dec93`. Set `VITE_UPLOAD_SERVER_URL` in the frontend deployment to the upload server URL, then run the server with `node server/index.js`.
